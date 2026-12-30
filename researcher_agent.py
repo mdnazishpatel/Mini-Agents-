@@ -1,3 +1,4 @@
+#Initial imports
 import os
 import requests
 from dotenv import load_dotenv
@@ -10,6 +11,7 @@ client = genai.Client(api_key=api_key)
 
 HEADERS = {"User-Agent": "NazishResearchAgent/1.0"}
 
+#TOOLS
 def search_wikipedia(query:str)-> dict:
     """search wikipedia for a topic and return top matching titles"""
     print(f"[TOOL] search_wikipedia('{query}')")
@@ -49,6 +51,8 @@ TOOLS = {
     "search_web": search_web,
 }
 
+#Assigining task
+
 chat = client.chats.create(
         model="gemini-2.5-flash",
         config=types.GenerateContentConfig(
@@ -60,6 +64,8 @@ chat = client.chats.create(
             Don't hallucinate. If tools return nothing, say so."""
                                )
                                )
+
+#Runnning the agent
 
 def run_agent(goal):
     print(f"\nGoal:{goal}/n")
