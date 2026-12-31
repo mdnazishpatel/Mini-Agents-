@@ -43,10 +43,29 @@ def organizer_files() -> str:
     
     return "\n".join(moved) if moved else "Nothing to organize"
 
+def undo_organize() -> str:
+    """Undo organizing. Move all files from category folders back to main folder."""
+    moved_back = []
+    for folder in os.listdir(FOLDER):
+        folder_path = os.path.join(FOLDER, folder)
+        if not os.path.isdir(folder_path):
+            continue
+        
+        for file in os.listdir(folder_path):
+            src = os.path.join(folder_path, file)
+            dest = os.path.join(FOLDER, file)
+            shutil.move(src, dest)
+            moved_back.append(file)
+        
+        os.rmdir(folder_path)  # delete empty category folder
+    
+    return f"Moved back: {moved_back}" if moved_back else "Nothing to undo"
+
 chat = gemini_client.chats.create(model="gemini-2.5-flash",
                                           config=types.GenerateContentConfig(
-                                              tools=[list_files, organizer_files],
-                                              system_instruction="You are a file organizer agent. Use list_files to see files, organize_files to clean them. Always show result clearly."
+                                              tools=[list_files, organizer_files, undo_organize],
+                                              system_instruction="You are a file organizer agent. Use list_files to see files, organizer_files to clean them," \
+                                              " undo_organize to move everything back. Always show result clearly."
                                           ))
 
 print("File organizer ready. type exit to quit")
