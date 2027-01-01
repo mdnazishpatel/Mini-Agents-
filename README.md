@@ -22,6 +22,7 @@ It's a practice playground, and **it's still open**. New everyday agents can be 
 | 📧 **Mail Agent** | Searches a demo inbox and replies (simulated, no real emails are sent) | `python mail_agent.py` |
 | 🔎 **Researcher** | Researches a topic using Wikipedia and DuckDuckGo, then explains it simply | `python researcher_agent.py` |
 | ✅ **Todo Agent** | Adds, lists, completes and deletes tasks in plain English | `python todo_agent.py` |
+| ▶️ **YT Summarizer Agent** | summarize any youtube video with just a link  | `python yt_agent.py` |
 | ⏳ **More coming soon** | New agents keep getting added, and yours could be next | |
 
 ## 🚀 Quick start
