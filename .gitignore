@@ -10,3 +10,7 @@ task.json
 messy_files/
 
 messy_files/
+.env
+*.pdf
+__pycache__/
+.venv/
